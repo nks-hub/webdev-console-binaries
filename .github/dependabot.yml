@@ -8,7 +8,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
-      day: monday
+      day: sunday
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      major:
+        patterns: ["*"]
+        update-types: [major]
     open-pull-requests-limit: 5
     labels:
       - dependencies
