@@ -34,10 +34,10 @@ The catalog API at [`wdc.nks-hub.cz`](https://github.com/nks-hub/wdc-catalog-api
 
 ```bash
 # From the WDC daemon CLI:
-wdc binaries install php@8.3.25
-wdc binaries install apache@2.4.66
-wdc binaries install mariadb@11.4.4
-wdc binaries install postgresql@18.3
+wdc binaries install php 8.3.25
+wdc binaries install apache 2.4.66
+wdc binaries install mariadb 11.4.4
+wdc binaries install postgresql 18.3
 ```
 
 Manual download with `curl`:
