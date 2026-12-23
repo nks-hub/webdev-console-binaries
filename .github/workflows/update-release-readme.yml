@@ -37,9 +37,12 @@ jobs:
           git checkout -B "$branch"
           git add README.md
           git commit -m "docs(readme): refresh release catalog table"
+          # checkout fetches only main, and --force-with-lease needs a known remote ref
+          git fetch origin "+refs/heads/$branch:refs/remotes/origin/$branch" || true
           git push --force-with-lease origin "HEAD:$branch"
-          if gh pr view "$branch" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh pr edit "$branch" \
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number')"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" \
               --repo "$GITHUB_REPOSITORY" \
               --title "docs(readme): refresh release catalog table" \
               --body "Automated README release table refresh."
