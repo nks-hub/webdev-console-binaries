@@ -68,7 +68,7 @@ jobs:
         run: bash .ci/.github/scripts/validate-archive.sh mkcert-${{ steps.ver.outputs.version }}-* --min-bytes 1000000
 
       - name: Upload to release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5  # v3.0.6
         with:
           tag_name: binaries-mkcert-${{ steps.ver.outputs.version }}
           name: mkcert ${{ steps.ver.outputs.version }} (cross-platform binaries)
